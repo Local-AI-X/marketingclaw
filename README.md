@@ -6,7 +6,7 @@
 <h1 align="center">MarketingClaw</h1>
 
 <p align="center">
-  <strong>The Desktop Interface for OpenClaw AI Agents</strong>
+  <strong>Your AI Marketing Agent Platform — Make Customer Acquisition as Easy as Chatting</strong>
 </p>
 
 <p align="center">
@@ -37,9 +37,9 @@
 
 ## Overview
 
-**MarketingClaw** bridges the gap between powerful AI agents and everyday users. Built on top of [OpenClaw](https://github.com/OpenClaw), it transforms command-line AI orchestration into an accessible, beautiful desktop experience—no terminal required.
+**MarketingClaw** is your AI-powered marketing acquisition platform. Built on top of [OpenClaw](https://github.com/OpenClaw), it transforms solo entrepreneurs into marketing powerhouses—no marketing expertise required.
 
-Whether you're automating workflows, managing AI-powered channels, or scheduling intelligent tasks, MarketingClaw provides the interface you need to harness AI agents effectively.
+Just chat with your AI marketing director, and it handles everything: hot topic discovery, multi-platform content generation, compliance pre-check, and cross-platform publishing. At 1/20 the cost of a marketing agency, you get a complete AI marketing team with zero setup time.
 
 MarketingClaw comes pre-configured with best-practice model providers and natively supports Windows as well as multi-language settings. Of course, you can also fine-tune advanced configurations via **Settings → Advanced → Developer Mode**.
 
@@ -76,7 +76,7 @@ MarketingClaw comes pre-configured with best-practice model providers and native
 
 ## Why MarketingClaw
 
-Building AI agents shouldn't require mastering the command line. MarketingClaw was designed with a simple philosophy: **powerful technology deserves an interface that respects your time.**
+Building AI agents shouldn't require mastering the command line. MarketingClaw was designed with a simple philosophy: **Agent is not a tool, it's a partner.** And your marketing partner should make customer acquisition as easy as chatting.
 
 | Challenge | MarketingClaw Solution |
 |-----------|----------------|
@@ -86,6 +86,12 @@ Building AI agents shouldn't require mastering the command line. MarketingClaw w
 | App updates | Startup update checks with a prompt before downloading or installing |
 | Multiple AI providers | Unified provider configuration panel |
 | Skill/plugin installation | Local-first skill management with optional extension-provided marketplace |
+| Marketing takes too much time | AI agents handle content creation and publishing automatically |
+| Marketing agencies are expensive (¥5,000–20,000/month) | At 1/20 the cost, get a full AI marketing team |
+| Don't know how to market | AI marketing director guides you through everything via chat |
+| Content compliance risks | Three-layer compliance pre-check engine (advertising law + platform rules + originality) |
+| Can't keep up with trending topics | Auto-crawl Weibo trending, Baidu index, RSS monitoring |
+| Hard to publish across platforms | Auto-publish across Xiaohongshu/Zhihu/CSDN/WeChat/Weibo |
 
 ### OpenClaw Inside
 
@@ -103,44 +109,22 @@ When Developer Mode is enabled, the sidebar also provides a native Dreams page f
 Complete the entire setup—from installation to your first AI interaction—through an intuitive graphical interface. No terminal commands, no YAML files, no environment variable hunting.
 
 ### 💬 Intelligent Chat Interface
-Communicate with AI agents through a modern chat experience. Support for multiple conversation contexts, message history, rich content rendering with Markdown (including GitHub-flavored tables and KaTeX-powered LaTeX math: `$inline$`, `$$block$$`, `\(inline\)`, and `\[block\]`), and direct `@agent` routing in the main composer for multi-agent setups.
-Skills you insert from the composer appear as `/skill-name` chips; click a chip to open the preview sidebar and read that skill's `SKILL.md`.
-When you target another agent with `@agent`, MarketingClaw switches into that agent's own conversation context directly instead of relaying through the default agent. Agent workspaces stay separate by default, and stronger isolation depends on OpenClaw sandbox settings.
-Each agent can also override its own `provider/model` runtime setting; agents without overrides continue inheriting the global default model.
+Communicate with AI agents through a modern chat experience. Support for multiple conversation contexts, rich Markdown rendering, and direct `@agent` routing to target specialized marketing agents.
 
-### 📡 Multi-Channel Management
-Configure and monitor multiple AI channels simultaneously. Each channel operates independently, allowing you to run specialized agents for different tasks.
-Each channel now supports multiple accounts, per-account agent binding, and switching the channel default account directly from the Channels page.
-MarketingClaw now also bundles Tencent's official personal WeChat channel plugin, so you can link WeChat directly from the Channels page with an in-app QR flow.
+### 🔥 Hot Topic Discovery
+Auto-crawl Weibo trending topics, Baidu index tracking, and RSS monitoring. Keyword matching ensures your content always rides the wave of the latest trends and conversations.
 
-### ⏰ Cron-Based Automation
-Schedule AI tasks to run automatically. Define triggers, set intervals, and let your AI agents work around the clock without manual intervention.
-The Cron page now lets you configure external delivery directly in the task form with separate sender-account and recipient-target selectors. For supported channels, recipient targets are discovered automatically from channel directories or known session history, so you no longer need to edit `jobs.json` by hand.
+### ✍️ Multi-Agent Content Generation
+Input your product selling points, and MarketingClaw's platform-specific agents generate tailored marketing content for Xiaohongshu, Zhihu, CSDN, WeChat Official Account, and Weibo—each piece adapted to the platform's audience, format, and style.
 
+### 🛡️ Compliance Pre-Check Engine
+Three-layer compliance review before publishing: advertising law screening, platform-specific rule checking, and originality detection. Built-in prohibited word library keeps your content safe from regulatory risks.
 
-### 🧩 Extensible Skill System
-Extend your AI agents with pre-built skills. Browse, install, and manage skills through the integrated skill panel—no package managers required.
-MarketingClaw also pre-bundles full document-processing skills (`pdf`, `xlsx`, `docx`, `pptx`), deploys them automatically to the managed skills directory (default `~/.openclaw/skills`) on startup, and enables them by default on first install. Additional bundled skills (`find-skills`, `self-improving-agent`, `tavily-search`, `brave-web-search`) are also enabled by default; if required API keys are missing, OpenClaw will surface configuration errors in runtime.  
-The Skills page can display skills discovered from multiple OpenClaw sources (managed dir, workspace, and extra skill dirs), and now shows each skill's actual location so you can open the real folder directly.
+### 📤 Auto Platform Publishing
+Auto-sync generated content to Xiaohongshu, Zhihu, CSDN, WeChat Official Account, and Weibo—MarketingClaw handles publishing automatically across all platforms. Weibo supports timed scheduling, keyword monitoring, and AI-generated comments for lead interception.
 
-Environment variables for bundled search skills:
-- `TAVILY_API_KEY` for `tavily-search` (OAuth may also be supported by upstream skill runtime)
-- `find-skills` and `self-improving-agent` do not require API keys
-
-### 🔐 Secure Provider Integration
-Connect to multiple AI providers (OpenAI, Anthropic, and more) with credentials stored securely in your system's native keychain. OpenAI supports both API key and browser OAuth (Codex subscription) sign-in.
-In developer mode, the dedicated Image Generation page supports an independent OpenAI-compatible image-generation endpoint (Base URL, API key, and model name such as `gpt-image-2`) so image generation can use a dedicated `/v1/images/generations` service while chat continues using the normal OpenAI provider.
-For **Custom** providers used with OpenAI-compatible gateways, you can set a custom `User-Agent` in **Settings → AI Providers → Edit Provider** for compatibility-sensitive endpoints.
-When a compatible gateway rejects `/models` for non-auth reasons, MarketingClaw automatically falls back to a lightweight `/chat/completions` or `/responses` probe during API key validation.
-
-### 🌙 Adaptive Theming
-Light mode, dark mode, or system-synchronized themes. MarketingClaw adapts to your preferences automatically.
-
-### 🚀 Startup Launch Control
-In **Settings → General**, you can enable **Launch at system startup** so MarketingClaw starts automatically after login.
-
-### 🔔 Update Prompts
-ClawX can automatically check for new versions on startup. When an update is available, it shows an in-app prompt; downloading and installing only happen after you choose the action.
+### 🧑‍💼 AI Marketing Director (主理人)
+An onboarding marketing director agent that auto-greets you, collects your product info, and coordinates platform-specific agents. It's not a tool—it's your marketing partner that proactively suggests strategies and keeps your marketing running.
 
 ---
 
@@ -289,17 +273,17 @@ MarketingClaw employs a **dual-process architecture** with a unified host API la
 
 ## Use Cases
 
-### 🤖 Personal AI Assistant
-Configure a general-purpose AI agent that can answer questions, draft emails, summarize documents, and help with everyday tasks—all from a clean desktop interface.
+### 🎯 Solo Entrepreneur Marketing
+Don't know how to market? Just tell your AI marketing director about your product, and it will discover trending topics, generate platform-adapted content, and handle compliance reviews—all through a simple chat interface.
 
-### 📊 Automated Monitoring
-Set up scheduled agents to monitor news feeds, track prices, or watch for specific events. Results are delivered to your preferred notification channel.
+### 📱 Multi-Platform Content Generation
+Input your product selling points, and MarketingClaw generates platform-specific marketing content for Xiaohongshu, Zhihu, CSDN, WeChat Official Account, and Weibo—each piece tailored to the platform's audience and style.
 
-### 💻 Developer Productivity
-Integrate AI into your development workflow. Use agents to review code, generate documentation, or automate repetitive coding tasks.
+### 🔍 Hot Topic Discovery & Trend Monitoring
+Auto-crawl Weibo trending topics, Baidu index tracking, and RSS monitoring. MarketingClaw keeps you on top of the latest trends so your content always rides the wave.
 
-### 🔄 Workflow Automation
-Chain multiple skills together to create sophisticated automation pipelines. Process data, transform content, and trigger actions—all orchestrated visually.
+### 🤖 Weibo Automation & Lead Interception
+Fully automated Weibo agent: timed publishing, keyword/topic monitoring, AI-generated comments for lead interception, and frequency control—running 24/7 without manual intervention.
 
 ---
 
